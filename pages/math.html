@@ -487,6 +487,8 @@
                 const div = document.createElement("div");
 
                 div.className = "course";
+                // The whole row shows the description, not only the course name.
+                div.onmouseenter = () => setDesc(course.desc);
 
                 div.innerHTML = `
 
@@ -494,8 +496,7 @@
 type="checkbox"
 value="${course.name}">
 
-<label
-onmouseover="setDesc(\`${course.desc.replace(/`/g, "")}\`)">
+<label>
 
 ${course.name}
 
@@ -636,11 +637,12 @@ ${course.name}
                 const div = document.createElement("div");
 
                 div.className = "course";
+                // The whole row shows the description, not only the course name.
+                div.onmouseenter = () => setDesc(desc);
 
                 div.innerHTML = `
 
-        <label
-        onmouseover="setDesc(\`${desc.replace(/`/g, "")}\`)">
+        <label>
 
         ${course}
 
