@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assets High School Course Selection Portal (Beta)</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 32px 20px;
+      background: #eef3f9;
+      color: #1d2b3e;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 8px 28px rgba(18, 53, 107, .12);
+      overflow: hidden;
+    }
+
+    /* header with waves */
+    .hero {
+      position: relative;
+      padding: 44px 40px 112px;
+      background: #12356b;
+      color: white;
+    }
+
+    .hero p { margin: 0; color: #c5d8f5; font-size: 28px; font-weight: bold; line-height: 1.3; }
+    .hero h1 { margin: 4px 0 0; font-size: 42px; line-height: 1.12; letter-spacing: -.5px; }
+
+    .beta {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 3px 11px;
+      border-radius: 20px;
+      background: #ffd35c;
+      color: #12356b;
+      font-size: 15px;
+      font-weight: bold;
+      letter-spacing: 0;
+      vertical-align: middle;
+    }
+
+    .waves { position: absolute; left: 0; bottom: -1px; width: 100%; height: 84px; display: block; }
+
+    .content { padding: 12px 40px 32px; }
+
+    .deadline {
+      margin-bottom: 20px;
+      padding: 16px 20px;
+      border-radius: 10px;
+      background: #fff6da;
+      border: 1px solid #ffe08a;
+      font-size: 17px;
+    }
+
+    .instructions { margin-bottom: 28px; }
+    .instructions p { margin: 0 0 10px; }
+
+    h2 { margin: 0 0 14px; font-size: 21px; color: #12356b; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 1fr;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+
+    .link-card {
+      --c: #2d6cdf;
+      --t: #e6efff;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      border: 1px solid #d5dfec;
+      border-radius: 12px;
+      background: white;
+      color: inherit;
+      text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--c);
+      box-shadow: 0 10px 22px rgba(18, 53, 107, .15);
+    }
+
+    .link-card:focus-visible { outline: 3px solid #9dc0ff; outline-offset: 2px; }
+
+    .top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+
+    .icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--t);
+      color: var(--c);
+      transition: background .18s ease, color .18s ease;
+    }
+
+    .link-card:hover .icon { background: var(--c); color: white; }
+
+    .icon svg {
+      width: 26px;
+      height: 26px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .name { font-size: 18px; font-weight: bold; line-height: 1.3; }
+    .detail { margin-top: 4px; font-size: 14px; color: #55657a; }
+
+    /* status badge, filled in once a section is opened */
+    .status {
+      padding: 3px 11px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .status:empty { display: none; }
+    .status.opened { background: #ffe9a8; color: #6b4e00; }
+
+    .science { --c: #11806a; --t: #def5ef; }
+    .social { --c: #b4501a; --t: #fdeadf; }
+    .language { --c: #7a45b8; --t: #f1e8fb; }
+    .elective { --c: #b8326b; --t: #fce6ef; }
+    .sds { --c: #0b7391; --t: #dcf2f8; }
+    .other { --c: #4c5d78; --t: #e8edf4; }
+    .mentorship { --c: #187a41; --t: #e1f6e9; }
+
+    /* one box with a button for each mentorship form */
+    .english { --c: #8a6100; --t: #fdf1cf; }
+
+    /* these boxes are not links themselves */
+    .mentorship:hover, .english:hover { transform: none; border-color: #d5dfec; box-shadow: none; }
+    .mentorship:hover .icon, .english:hover .icon { background: var(--t); color: var(--c); }
+
+    .no-form { padding: 3px 11px; border-radius: 20px; background: #e8edf4; color: #46566e; font-size: 13px; font-weight: bold; }
+    .note { margin-top: 6px; font-size: 13px; line-height: 1.4; }
+
+    .choices { display: flex; gap: 10px; margin-top: 12px; }
+
+    .choice {
+      position: relative;
+      flex: 1;
+      padding: 8px 6px;
+      border-radius: 8px;
+      background: var(--c);
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      line-height: 1.3;
+      text-align: center;
+      text-decoration: none;
+      transition: background .18s ease;
+    }
+
+    .choice .status { position: absolute; bottom: -12px; right: -4px; padding: 1px 8px; font-size: 12px; }
+    .choice:hover { background: #0f5c2f; }
+    .choice:focus-visible { outline: 3px solid #9dc0ff; outline-offset: 2px; }
+
+    .help-box {
+      padding: 18px 20px;
+      border-radius: 10px;
+      background: #eef4ff;
+    }
+
+    a.mail { color: #1f56b3; font-weight: bold; }
+
+    .footer { margin-top: 24px; text-align: center; font-size: 13px; color: #55657a; }
+
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 12px; }
+      .hero { padding: 28px 20px 84px; }
+      .hero p { font-size: 22px; }
+      .hero h1 { font-size: 30px; }
+      .waves { height: 64px; }
+      .content { padding: 8px 16px 24px; }
+      .grid { grid-template-columns: 1fr; grid-auto-rows: auto; gap: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .link-card, .icon { transition: none; }
+      .link-card:hover { transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <header class="hero">
+      <p>Assets High School</p>
+      <h1>2027-2028 Course Selection Portal <span class="beta">Beta v0.5</span></h1>
+      <svg class="waves" viewBox="0 0 1100 84" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#2d6cdf" opacity=".55" d="M0 34C140 4 270 4 420 28S720 62 860 34 1030 8 1100 18V84H0Z" />
+        <path fill="#7fb0ff" opacity=".6" d="M0 52C160 74 290 36 450 40S740 80 890 56 1040 34 1100 42V84H0Z" />
+        <path fill="#fff" d="M0 70C180 48 320 82 520 68S850 54 1100 72V84H0Z" />
+      </svg>
+    </header>
+
+    <div class="content">
+
+      <div class="deadline">
+        <strong>Important:</strong> Complete all sections before the deadline, which is __________________.
+      </div>
+
+      <div class="instructions">
+        <h2>Instructions</h2>
+        <p>
+          Please complete all required course selection forms for your grade level.
+          Each section below will open in a new page. Make sure to submit each form after completing it.
+          You may return to this page at any time to access another section.
+        </p>
+        <p><strong>For Beta Testers:</strong> When a student submits a form, it gets stored/saved
+          <a class="mail" href="https://docs.google.com/spreadsheets/d/1MkWcX7Bs5pV71oH6dH7P_2AKDdv94tCh--4gsfY3pUY/edit?gid=2140101610#gid=2140101610"
+            target="_blank">here</a>.</p>
+      </div>
+
+      <h2>Course selection forms</h2>
+      <div class="grid">
+
+        <div class="link-card english">
+          <span class="top">
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2ZM12 6.5v14" /></svg></span>
+            <span class="no-form">No form needed</span>
+          </span>
+          <span class="name">1. English</span>
+          <span class="detail">4 credits required for graduation</span>
+          <span class="note">Students are grouped according to their learning profiles and teacher recommendations.</span>
+        </div>
+
+        <a class="link-card" href="https://sites.google.com/assets-school.org/courses/math" target="_blank"
+          onclick="markOpened('math')">
+          <span class="top">
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6M7 4v6M14 7h6M5 15l4 4M9 15l-4 4M14 15.5h6M14 18.5h6" /></svg></span>
+            <span class="status" id="math-status"></span>
+          </span>
+          <span class="name">2. Math</span>
+          <span class="detail">3 credits required for graduation</span>
+        </a>
+
+        <a class="link-card science" href="https://sites.google.com/assets-school.org/courses/science" target="_blank"
+          onclick="markOpened('science')">
+          <span class="top">
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9" /></svg></span>
+            <span class="status" id="science-status"></span>
+          </span>
+          <span class="name">3. Science</span>
+          <span class="detail">3 credits required for graduation</span>
+        </a>
+
+        <a class="link-card social" href="https://sites.google.com/assets-school.org/courses/socialsci" target="_blank"
+          onclick="markOpened('socialsci')">
+          <span class="top">
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5ZM5.5 9v8M10 9v8M14 9v8M18.5 9v8M3 20h18M4 17h16" /></svg></span>
+            <span class="status" id="socialsci-status"></span>
+          </span>
+          <span class="name">4. Social Science</span>
+          <span class="detail">3 credits required for graduation</span>
+        </a>
+
+        <a class="link-card language" href="https://sites.google.com/assets-school.org/courses/worldlanguage" target="_blank"
+          onclick="markOpened('worldlanguage')">
+          <span class="top">
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18" /></svg></span>
+            <span class="status" id="worldlanguage-status"></span>
+          </span>
+          <span class="name">5. World Language</span>
+          <span class="detail">2 credits required for graduation for most students</span>
+        </a>
+
+        <a class="link-card elective" href="https://sites.google.com/assets-school.org/courses/elective" target="_blank"
+          onclick="markOpened('electives')">
+          <span class="top">
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.7-2.2-.4-1.7.6-2.8 2.3-2.8h2c1.8 0 3-1.5 3-4 0-5-4-9-9-9Z" /><path d="M7.5 12h.01M9.5 7.8h.01M14.5 7.8h.01" stroke-width="2.8" /></svg></span>
+            <span class="status" id="electives-status"></span>
+          </span>
+          <span class="name">6. Elective</span>
+          <span class="detail">Some courses can be repeated</span>
+        </a>
+
+        <a class="link-card sds" href="https://sites.google.com/assets-school.org/courses/selfdirectedstudy" target="_blank"
+          onclick="markOpened('selfdirected')">
+          <span class="top">
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M15.5 8.5l-2 5-5 2 2-5Z" /></svg></span>
+            <span class="status" id="selfdirected-status"></span>
+          </span>
+          <span class="name">7. Self-Directed Study</span>
+          <span class="detail">Propose a course of your own, if applicable</span>
+        </a>
+
+        <a class="link-card other" href="https://sites.google.com/assets-school.org/courses/otherinfo" target="_blank"
+          onclick="markOpened('otherinfo')">
+          <span class="top">
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-9l-4 4v-4H4ZM8 9h8M8 12h5" /></svg></span>
+            <span class="status" id="otherinfo-status"></span>
+          </span>
+          <span class="name">8. Other Information &amp; Personal Requests</span>
+          <span class="detail">Your interests, goals and scheduling requests</span>
+        </a>
+
+        <div class="link-card mentorship">
+          <span class="top">
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 5a3.3 3.3 0 0 1 0 6.2M18 14.5c2.2.8 3.5 2.7 3.5 5.5" /></svg></span>
+          </span>
+          <span class="name">9. High School Mentorship</span>
+          <div class="choices">
+            <a class="choice" href="https://forms.gle/3Y3cKb56MdhKB7s3A" target="_blank" onclick="markOpened('mentorship10')">
+              Incoming<br>10th–12th Grades
+              <span class="status" id="mentorship10-status"></span>
+            </a>
+            <a class="choice" href="https://forms.gle/HnMstJVgDEcRUBMv6" target="_blank" onclick="markOpened('mentorship9')">
+              Incoming<br>9th Grade Only
+              <span class="status" id="mentorship9-status"></span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="help-box">
+        <strong>Need help?</strong><br>
+        If you believe there is a technical issue preventing submission, please email the High School Technology
+        Coordinator Mr. Peter Tan at
+        <a class="mail" href="mailto:ptan@assets-school.org">ptan@assets-school.org</a>.
+      </div>
+
+      <div class="footer">Assets School • High School Course Selection System</div>
+
+    </div>
+
+  </div>
+
+  <script>
+    function markOpened(key) {
+      sessionStorage.setItem(key, "opened");
+      updateStatus();
+    }
+
+    function updateStatus() {
+      const items = [
+        "math",
+        "science",
+        "socialsci",
+        "worldlanguage",
+        "electives",
+        "selfdirected",
+        "otherinfo",
+        "mentorship10",
+        "mentorship9"
+      ];
+
+      items.forEach(id => {
+        const el = document.getElementById(id + "-status");
+        if (!el) return;
+
+        if (sessionStorage.getItem(id) === "opened") {
+          el.textContent = "Opened";
+          el.classList.add("opened");
+        }
+      });
+    }
+
+    window.onload = updateStatus;
+  </script>
+
+</body>
+
+</html>

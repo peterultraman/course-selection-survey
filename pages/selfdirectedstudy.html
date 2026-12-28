@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Student Course Selection Survey - Self-Directed Study</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+            margin: 0;
+            padding: 32px 20px;
+            background: #eef3f9;
+            color: #1d2b3e;
+            line-height: 1.5;
+        }
+
+        .banner, .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .banner {
+            padding: 24px 28px;
+            border-radius: 14px 14px 0 0;
+            background: #12356b;
+            color: white;
+        }
+
+        .banner p { margin: 0; color: #c5d8f5; font-size: 15px; }
+        .banner h1 { margin: 2px 0 0; font-size: 28px; line-height: 1.2; }
+
+        .container {
+            display: flex;
+            gap: 24px;
+            padding: 28px;
+            background: white;
+            border-radius: 0 0 14px 14px;
+            box-shadow: 0 8px 28px rgba(18, 53, 107, .12);
+        }
+
+        .container.single { display: block; }
+        .left { flex: 1; min-width: 0; }
+        .right { width: 380px; flex-shrink: 0; }
+        .right h3 { margin: 0 0 10px; }
+
+        h3 { margin: 0 0 12px; font-size: 18px; line-height: 1.35; color: #12356b; }
+        p { margin: 0 0 12px; }
+
+        .section {
+            margin-bottom: 20px;
+            padding: 20px;
+            border: 1px solid #d5dfec;
+            border-radius: 10px;
+        }
+
+        .section > p:last-child { margin-bottom: 0; }
+
+        .course {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            border-radius: 6px;
+        }
+
+        .course:hover { background: #eef4ff; }
+        .course select { margin-left: auto; }
+
+        label { font-weight: bold; cursor: pointer; }
+
+        label:has(input[type=radio]), label:has(input[type=checkbox]) {
+            display: block;
+            padding: 5px 0;
+        }
+
+        input[type=radio], input[type=checkbox] {
+            width: 17px;
+            height: 17px;
+            margin: 0 6px 0 0;
+            vertical-align: -3px;
+            flex-shrink: 0;
+            accent-color: #2d6cdf;
+        }
+
+        input:not([type=radio]):not([type=checkbox]), textarea, select {
+            padding: 9px 10px;
+            border: 1px solid #8495ab;
+            border-radius: 6px;
+            background: white;
+            color: inherit;
+            font: inherit;
+        }
+
+        input:not([type=radio]):not([type=checkbox]), textarea {
+            display: block;
+            width: 100%;
+            margin-top: 6px;
+        }
+
+        textarea { resize: vertical; }
+
+        input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible {
+            outline: 3px solid #9dc0ff;
+            outline-offset: 1px;
+        }
+
+        button {
+            margin-top: 14px;
+            padding: 11px 22px;
+            border: none;
+            border-radius: 8px;
+            background: #2d6cdf;
+            color: white;
+            font: inherit;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover { background: #1f56b3; }
+
+        #descBox, #infoBox {
+            position: sticky;
+            top: 20px;
+            min-height: 160px;
+            padding: 18px;
+            border: 1px solid #d5dfec;
+            border-radius: 10px;
+            background: #f6f9fe;
+        }
+
+        .message {
+            margin-bottom: 20px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .error { background: #ffe5e5; color: #990000; border: 1px solid #cc0000; }
+        .success { background: #e8f8e8; color: #006600; border: 1px solid #008800; }
+        .error-field { border: 2px solid red !important; }
+
+        .notice {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border: 1px solid #ffe08a;
+            border-radius: 8px;
+            background: #fff6da;
+            color: #6b4e00;
+            font-weight: bold;
+        }
+
+        .output {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 8px;
+            background: #eef4ff;
+            white-space: pre-wrap;
+        }
+
+        @media (max-width: 820px) {
+            body { padding: 12px; }
+            .banner { padding: 20px; }
+            .banner h1 { font-size: 24px; }
+            .container { flex-direction: column; padding: 16px; }
+            .section { padding: 16px; }
+            .right { width: 100%; }
+
+            /* keep the course description in view while scrolling the list */
+            .right:has(#descBox) {
+                position: sticky;
+                bottom: 0;
+                padding: 10px 0;
+                background: white;
+            }
+
+            #descBox { position: static; min-height: 0; max-height: 28vh; overflow: auto; }
+        }
+    button:disabled { opacity: .6; cursor: default; }
+  </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+
+<body>
+
+    <header class="banner">
+        <p>Student Course Selection Survey</p>
+        <h1>Self-Directed Study</h1>
+    </header>
+
+    <div class="container">
+
+        <div class="left">
+
+            <div id="errorBox" class="message error" style="display:none;">
+            </div>
+
+            <div id="successBox" class="message success" style="display:none;">
+            </div>
+
+            <div class="section">
+
+                <p>
+                    Self-Directed Study (SDS) provide students with the opportunity to pursue an area of personal
+                    interest that is not currently offered as a regular course. These courses are intended for students
+                    who are motivated to direct their own learning with guidance from a faculty mentor.
+                </p>
+
+                <p>
+                    If you are interested in proposing an SDS course, please answer the questions below. Your responses
+                    will help the high school scheduling team gauge student interest and begin planning for the upcoming
+                    school year.
+                </p>
+
+                <p>
+                    Please note that submitting this form does not guarantee approval or that an SDS course will be
+                    offered. All proposals require administrative approval, a faculty mentor, and a completed course
+                    plan by the second week of school.
+                </p>
+
+            </div>
+
+            <div class="section">
+
+                <label><strong>Student First Name:</strong></label>
+                <input id="firstName" type="text">
+                <br>
+                <label><strong>Student Last Name:</strong></label>
+                <input id="lastName" type="text">
+
+            </div>
+
+
+            <div class="section">
+
+                <h3>
+
+                    Question 1
+
+                </h3>
+
+                <p>
+
+                    <strong>
+
+                        Are you interested in pursuing a Self-Directed Study (SDS) course next year?
+
+                    </strong>
+
+                </p>
+
+                <label>
+
+                    <input type="radio" name="interest" value="Yes">
+
+                    Yes
+
+                </label>
+                <label>
+
+                    <input type="radio" name="interest" value="No">
+
+                    No
+
+                </label>
+
+            </div>
+
+            <div id="proposalSection" class="section" style="display:none;">
+
+                <h3>
+
+                    Self-Directed Study Proposal
+
+                </h3>
+
+                <label>
+
+                    <strong>
+
+                        Subject Area
+                        (Science, English, Mathematics, Social Science, Elective, etc.)
+
+                    </strong>
+
+                </label>
+                <input id="subjectArea" type="text" placeholder="Example: Science">
+                <br>
+                <label>
+
+                    <strong>
+
+                        Focus Area (Proposed Course Title)
+
+                    </strong>
+
+                </label>
+                <input id="focusArea" type="text" placeholder="Example: Marine Robotics Research, Kinesiology">
+                <br>
+                <label>
+
+                    <strong>
+
+                        Initial thoughts on how the course might look over the school year
+
+                    </strong>
+
+                </label>
+                <textarea id="coursePlan" rows="3"
+                    placeholder="Briefly describe what you hope to study, accomplish, or create during the year."></textarea>
+
+            </div>
+
+            <div id="collegeCreditSection" class="section" style="display:none;">
+
+                <h3>
+
+                    Question 2
+
+                </h3>
+
+                <p>
+
+                    <strong>
+
+                        If available, would you be interested in earning college credit through your Self-Directed
+                        Study course?
+
+                    </strong>
+
+                </p>
+
+                <label>
+
+                    <input type="radio" name="collegeCredit" value="Yes">
+
+                    Yes
+
+                </label>
+                <label>
+
+                    <input type="radio" name="collegeCredit" value="No">
+
+                    No
+
+                </label>
+                <label>
+
+                    <input type="radio" name="collegeCredit" value="Maybe">
+
+                    Maybe / I'd like more information
+
+                </label>
+
+            </div>
+
+            <div class="notice">
+
+                ⚠️ Press <strong>Submit</strong> when you are ready.
+                Please wait until you see the green
+                <strong>"submitted successfully"</strong>
+                message before closing this page or navigating away.
+
+            </div>
+
+            <button onclick="submitForm()">
+
+                Submit
+
+            </button>
+
+            <div id="outputBox" class="output" style="display:none;">
+            </div>
+
+        </div>
+
+        <div class="right">
+
+            <h3>
+
+                About Self-Directed Study
+
+            </h3>
+
+            <div id="infoBox">
+
+                <p>
+
+                    Self-Directed Study (SDS) provide students with the opportunity to pursue an area of personal
+                    interest that is not currently offered as a regular course. These courses are intended for students
+                    who are motivated to direct their own learning with guidance from a faculty mentor.
+
+                </p>
+
+                <p>
+
+                    If you are interested in proposing an SDS course, please answer the questions below. Your responses
+                    will help the high school scheduling team gauge student interest and begin planning for the upcoming
+                    school year.
+
+                </p>
+
+                <p>
+
+                    Please note that submitting this form does not guarantee approval or that an SDS course will be
+                    offered. All proposals require administrative approval, a faculty mentor, and a completed course
+                    plan by the second week of school.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const GOOGLE_SCRIPT_URL =
+            "https://script.google.com/macros/s/AKfycby8FrIa6W6k4oMjBHHV8u1V3V59thIgzy5PgFEEvv5oQEyWVONb78xI5Z_ys1Iaftu6nA/exec";
+
+        function clearMessages() {
+
+            document.getElementById("errorBox").style.display = "none";
+            document.getElementById("successBox").style.display = "none";
+
+            document.getElementById("errorBox").innerHTML = "";
+            document.getElementById("successBox").innerHTML = "";
+
+            document.querySelectorAll(".error-field").forEach(el => {
+                el.classList.remove("error-field");
+            });
+
+        }
+
+        function showError(message, field = null) {
+
+            const box = document.getElementById("errorBox");
+
+            box.innerHTML = message;
+            box.style.display = "block";
+
+            if (field) {
+
+                field.classList.add("error-field");
+
+            }
+
+            box.scrollIntoView({
+
+                behavior: "smooth",
+                block: "center"
+
+            });
+
+        }
+
+        function showSuccess(message) {
+
+            const box = document.getElementById("successBox");
+
+            box.innerHTML = message;
+            box.style.display = "block";
+
+            box.scrollIntoView({
+
+                behavior: "smooth",
+                block: "center"
+
+            });
+
+        }
+
+        document.querySelectorAll('input[name="interest"]').forEach(radio => {
+
+            radio.addEventListener("change", function () {
+
+                const yes = this.value === "Yes" && this.checked;
+
+                document.getElementById("proposalSection").style.display =
+                    yes ? "block" : "none";
+
+                document.getElementById("collegeCreditSection").style.display =
+                    yes ? "block" : "none";
+
+            });
+
+        });
+
+        // Stops an accidental double click from sending the same form twice.
+        function submitButton() {
+            return document.querySelector('button[onclick="submitForm()"]');
+        }
+
+        function submitStarted() {
+            const button = submitButton();
+            button.disabled = true;
+            button.textContent = "Submitting...";
+        }
+
+        function submitFinished() {
+            const button = submitButton();
+            button.textContent = "Submitted";
+            setTimeout(() => {
+                button.disabled = false;
+                button.textContent = "Submit Again";
+            }, 5000);
+        }
+
+        function submitFailed() {
+            const button = submitButton();
+            button.disabled = false;
+            button.textContent = "Submit";
+        }
+
+        // Sends the answers and waits for the sheet to confirm the save. If a try
+        // fails, it waits a few seconds and tries again before giving up. Every try
+        // carries the same submissionId, so the script never saves it twice.
+        const RETRY_WAITS = [3000, 5000, 8000, 12000, 15000, 20000, 25000];
+        let unconfirmed = null;
+
+        function sendOnce(body) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 45000);
+
+            return fetch(GOOGLE_SCRIPT_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "text/plain"
+                },
+                body: body,
+                signal: controller.signal
+            })
+                .then(response => response.text())
+                .then(reply => {
+                    // The script answers "SUCCESS" only after the row is saved.
+                    if (reply.trim() !== "SUCCESS") {
+                        throw new Error(reply);
+                    }
+                })
+                .finally(() => clearTimeout(timer));
+        }
+
+        async function sendWithRetry(submissionData) {
+            const answers = JSON.stringify(submissionData);
+
+            // Pressing Submit again with the same answers after a failure keeps the same id.
+            if (!unconfirmed || unconfirmed.answers !== answers) {
+                unconfirmed = {
+                    answers: answers,
+                    id: Date.now().toString(36) + "-" +
+                        Math.random().toString(36).slice(2) +
+                        Math.random().toString(36).slice(2)
+                };
+            }
+
+            const body = JSON.stringify({
+                ...submissionData,
+                submissionId: unconfirmed.id
+            });
+
+            for (let attempt = 0; ; attempt++) {
+                try {
+                    await sendOnce(body);
+                    unconfirmed = null;
+                    return;
+                } catch (error) {
+                    if (attempt >= RETRY_WAITS.length) {
+                        throw error;
+                    }
+                    submitButton().textContent = "Still saving. Please keep this page open...";
+                    // A random extra wait keeps students from all retrying together.
+                    const wait = RETRY_WAITS[attempt] * (1 + Math.random());
+                    await new Promise(resolve => setTimeout(resolve, wait));
+                }
+            }
+        }
+
+        function submitForm() {
+
+            clearMessages();
+
+            const firstName = document.getElementById("firstName").value.trim();
+            const lastName = document.getElementById("lastName").value.trim();
+
+            if (!firstName || !lastName) {
+                showError("Please enter both first and last name.");
+                return;
+            }
+
+            const interest = document.querySelector('input[name="interest"]:checked');
+
+            if (!interest) {
+
+                showError(
+                    "Please indicate whether you are interested in pursuing a Self-Directed Study."
+                );
+
+                return;
+
+            }
+
+            let subjectArea = "";
+            let focusArea = "";
+            let coursePlan = "";
+            let collegeCredit = "";
+
+            if (interest.value === "Yes") {
+
+                const subject = document.getElementById("subjectArea");
+                const focus = document.getElementById("focusArea");
+                const plan = document.getElementById("coursePlan");
+
+                if (!subject.value.trim()) {
+
+                    showError(
+                        "Please enter a Subject Area.",
+                        subject
+                    );
+
+                    return;
+
+                }
+
+                if (!focus.value.trim()) {
+
+                    showError(
+                        "Please enter a proposed course title.",
+                        focus
+                    );
+
+                    return;
+
+                }
+
+                if (!plan.value.trim()) {
+
+                    showError(
+                        "Please describe your initial thoughts for the course.",
+                        plan
+                    );
+
+                    return;
+
+                }
+
+                const credit = document.querySelector('input[name="collegeCredit"]:checked');
+
+                if (!credit) {
+
+                    showError(
+                        "Please indicate your interest in earning college credit."
+                    );
+
+                    return;
+
+                }
+
+                subjectArea = subject.value.trim();
+                focusArea = focus.value.trim();
+                coursePlan = plan.value.trim();
+                collegeCredit = credit.value;
+
+            }
+
+            const submissionData = {
+
+                formType: "selfDirectedStudy",
+
+                firstName: firstName,
+                lastName: lastName,
+
+                interested: interest.value,
+
+                subjectArea: subjectArea,
+
+                focusArea: focusArea,
+
+                coursePlan: coursePlan,
+
+                collegeCredit: collegeCredit
+
+            };
+
+            submitStarted();
+
+            sendWithRetry(submissionData)
+
+                .then(() => {
+
+                    submitFinished();
+
+                    let summary =
+                        `Student: ${firstName} ${lastName}
+
+Interested in SDS: ${submissionData.interested}
+`;
+
+                    if (submissionData.interested === "Yes") {
+
+                        summary += `
+
+Subject Area:
+${submissionData.subjectArea}
+
+Focus Area:
+${submissionData.focusArea}
+
+Initial Thoughts:
+${submissionData.coursePlan}
+
+College Credit:
+${submissionData.collegeCredit}
+`;
+
+                    }
+
+                    document.getElementById("outputBox").style.display = "block";
+
+                    document.getElementById("outputBox").textContent = summary;
+
+                    showSuccess(
+                        "Your Self-Directed Study survey has been submitted successfully. You may close this page."
+                    );
+
+                })
+
+                .catch(error => {
+
+                    submitFailed();
+
+                    console.error(error);
+
+                    showError(
+                        "We could not confirm that your answers were saved. Please keep this page open and press Submit to try again."
+                    );
+
+                });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
