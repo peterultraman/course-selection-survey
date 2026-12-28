@@ -1,6 +1,6 @@
 # Course selection survey
 
-Backup of the [Assets High School course selection site](https://sites.google.com/assets-school.org/courses/home) and the script that saves its surveys to a Google Sheet.
+Backup of the [Assets High School course selection site](https://sites.google.com/assets-school.org/course-selection) and the script that saves its surveys to a Google Sheet.
 
 **Changing a file here does not change the live site.** GitHub keeps the history. Google Sites and Apps Script run the live copies, so each change also has to be pasted there.
 
@@ -30,6 +30,10 @@ Not included: the answers in the Google Sheet, the two mentorship Google Forms, 
 3. In the Google Sites editor, open the matching page, click the embed and remove it with the bin icon.
 4. Click Add embed, choose Embed code, paste the file, then click Next and Insert. The pencil on an existing embed does not save changes, so replace the embed instead.
 5. Check the page with Preview, then click Publish. It goes live right away.
+
+## If the site address changes
+
+The old address stops working right away, and the 7 survey links on Home break. Replace the address in all 7 links in pages/home.html, then follow the steps above for Home.
 
 ## Change the script
 
