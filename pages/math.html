@@ -204,12 +204,12 @@
 
                 <p>
                     Please complete this form to help us determine your preferred Math course for next year. First,
-                    select any Math courses you have already completed. This survey helps us determine your mathematics
+                    select any Math courses you have already completed or are currently taking this year. This survey helps us determine your mathematics
                     placement for next school year.
                 </p>
 
                 <p>
-                    Based on the courses you have already completed, you may receive an automatic course recommendation
+                    Based on the courses you select, you may receive an automatic course recommendation
                     or be asked to rank your preferred mathematics courses. If your mathematics placement is
                     automatically determined by prerequisites, you will not need to rank additional courses.
                 </p>
@@ -239,7 +239,7 @@
 
             <div class="section">
 
-                <h3>Step 1: Please Select All Mathematics Courses You Have Successfully Completed</h3>
+                <h3>Step 1: Please Select All Mathematics Courses You Have Successfully Completed or Are Currently Taking This Year</h3>
 
                 <div id="takenList"></div>
 
@@ -897,7 +897,7 @@ ${course.name}
                     let summary =
                         `Student: ${firstName} ${lastName}
 
-Completed Courses:
+Completed or Current Courses:
 ${completedCourses.length ? completedCourses.join(", ") : "None"}
 
 `;
